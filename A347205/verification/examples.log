@@ -1,0 +1,13 @@
+PASS (2,1) A006318, n=0..19, target indices 0..19
+  Binary sums, object counts and series agree. First five values [1, 2, 6, 22, 90]
+PASS (2,2) A115197, n=0..19, target indices 0..19
+  Binary sums, object counts and series agree. First five values [1, 2, 7, 32, 169]
+PASS (3,1) A108524, n=0..19, target indices 1..20
+  Binary sums, object counts and series agree. First five values [1, 2, 7, 32, 166]
+PASS (3,3) A116867, n=0..19, target indices 0..19
+  Binary sums, object counts and series agree. First five values [1, 2, 9, 58, 446]
+PASS binary vs series at 64 pairs p,q in [-3, 4], n=0..12
+110 at p=1, q=2 has weight 7
+110 at p=2, q=1 has weight 5
+PASS 131008 word/parameter cases, lengths 0..10, grid [-3,4]^2.
+Checked leftmost reductions, polynomial normalization, and rows 3 and 4.

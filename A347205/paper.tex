@@ -1,0 +1,503 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,color}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Four Weighted Binary Sums of Mikhail Kurkov},
+pdfauthor={Apoorv Lathey},pdfsubject={Two proofs of the four weighted sum identities in OEIS A347205},
+pdfkeywords={binary recurrence, Schroeder numbers, generalized Catalan numbers, ordered trees, TASEP}}
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{.175in}
+\setlength{\evensidemargin}{.175in}
+\setlength{\textheight}{8.96in}
+\setlength{\topmargin}{-.30in}
+\setlength{\headsep}{.23in}
+\setlength{\parskip}{1.1pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\seq}[1]{\href{https://oeis.org/A#1}{\texttt{A#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\coef}[1]{[x^{#1}]}
+\newcommand{\cat}{\mathcal C}
+\newcommand{\bb}{\mathcal B}
+\definecolor{accent}{rgb}{.02,.28,.40}
+\definecolor{wash}{rgb}{.91,.96,.97}
+\newcommand{\wordnode}[2]{\makebox(0,0){\fcolorbox{accent}{wash}{%
+  \makebox[66pt]{\strut\texttt{\textbf{#1}}\enspace{\color{accent}$\mid$}\enspace$#2$}}}}
+\title[Four weighted binary sums]{Four Weighted Binary Sums of Mikhail Kurkov}
+\author{Apoorv Lathey}
+\date{19 December 2026}
+\begin{document}
+\begin{abstract}
+In September 2021 Mikhail Kurkov proposed four identities for sums of
+weights over all binary words of a fixed length. We give a common proof
+by attaching a polynomial to each word and adding the contributions of
+its two children. The resulting generating function is symmetric in the
+weights. Its specializations count large Schr\"oder paths, ordered trees
+by generators and two families of pairs of colored Dyck paths.
+A second proof uses trailing zeros. The joint series is a specialization of a weighted enumeration by
+Blythe and Evans for the asymmetric exclusion process. Lean~4 verifies the two derivations
+over the integers and the four coefficient identities.
+\end{abstract}
+\maketitle
+
+\section{The four conjectures}
+For $k>0$, define $c(k)=k-2^{\nu_2(k)}$, where $\nu_2(k)$ is the largest
+$e$ for which $2^e$ divides $k$ \cite{kurkov}. Thus $c$ clears the rightmost
+one in the binary expansion of $k$. In the weighted recurrence of Kurkov
+in \seq{347205}, write $b(k)=b(k,p,q)$. Then
+\begin{equation}\label{binary}
+ \begin{aligned}
+ b(0)&=1,\\
+ b(2k+1)&=b(k) &&(k\ge0),\\
+ b(2k)&=p\,b(k)+q\,b(c(k)) &&(k>0).
+ \end{aligned}
+\end{equation}
+Every recursive call decreases the index. Define
+\[
+ S_n(p,q)=\sum_{k=0}^{2^n-1}b(k,p,q),\qquad
+ S(x)=\sum_{n\ge0}S_n(p,q)x^n.
+\]
+With leading zeros allowed, each word of length $n$ occurs once.
+The empty word gives $S_0=1$.
+
+\begin{theorem}\label{thm:series}
+There is a unique formal series $G$ satisfying $G=x(1+pG)(1+qG)$.
+It has constant term zero, and
+\begin{equation}\label{main}
+ S(x)=\frac{(1+pG)(1+qG)}{(1+(p-1)G)(1+(q-1)G)}.
+\end{equation}
+In particular $S_n(p,q)=S_n(q,p)$. The identity holds over $\mathbb Z[p,q]$
+and specializes to every commutative ring with identity.
+\end{theorem}
+
+\begin{corollary}\label{cor:four}
+For all $n\ge0$, the four sums proposed by Kurkov are
+\[
+\begin{aligned}
+ S_n(2,1)&=\seq{006318}(n),& S_n(2,2)&=\seq{115197}(n),\\
+ S_n(3,1)&=\seq{108524}(n+1),& S_n(3,3)&=\seq{116867}(n).
+\end{aligned}
+\]
+\end{corollary}
+The first is a path count and the third is a tree count. The other two
+are self-convolutions of generalized Catalan numbers. Section~\ref{prior}
+explains how the common series also follows from earlier enumeration
+of configurations in the exclusion process.
+\newpage
+\section{How to read a binary word}
+
+Read the most significant bit on the left. Suppose $p=2$ and $q=1$.
+A final one can simply be dropped. For example, the word \texttt{11}
+has the same weight as \texttt{1}, which in turn has weight $b(0)=1$.
+For a positive word ending in zero, drop that zero and keep two copies of
+what remains. Clear the rightmost one in the second copy. The two
+shorter words contribute with multipliers $2$ and $1$, respectively.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\setlength{\fboxrule}{1.1pt}
+\begin{picture}(428,163)
+ \thicklines
+ \put(201,147){\wordnode{110}{5}}
+ \put(201,136){\line(0,-1){21}}
+ \put(82,115){\line(1,0){238}}
+ \put(82,115){\vector(0,-1){25}}
+ \put(320,115){\vector(0,-1){25}}
+ \put(99,126){\makebox(0,0){\small drop the last zero}}
+ \put(316,126){\makebox(0,0){\small also clear the rightmost one}}
+ \put(92,103){\makebox(0,0)[l]{$\times\,2$}}
+ \put(330,103){\makebox(0,0)[l]{$\times\,1$}}
+ \put(82,79){\wordnode{11}{1}}
+ \put(320,79){\wordnode{10}{3}}
+ \put(82,68){\vector(0,-1){40}}
+ \put(92,49){\makebox(0,0)[l]{\small drop the last one}}
+ \put(320,68){\line(0,-1){14}}
+ \put(259,54){\line(1,0){122}}
+ \put(259,54){\vector(0,-1){25}}
+ \put(381,54){\vector(0,-1){25}}
+ \put(269,42){\makebox(0,0)[l]{$\times\,2$}}
+ \put(371,42){\makebox(0,0)[r]{$\times\,1$}}
+ \put(82,17){\wordnode{1}{1}}
+ \put(259,17){\wordnode{1}{1}}
+ \put(381,17){\wordnode{0}{1}}
+\end{picture}
+\caption{The word and its weight appear on the left and right of each
+divider. Read down to obtain the smaller words, then up to add their
+weighted contributions. Both \texttt{0} and \texttt{1} have weight one.}
+\label{fig:example}
+\end{figure}
+
+The number $6$ has word \texttt{110}. Removing the last zero gives
+\texttt{11}, the number $3$. Clearing the rightmost one gives \texttt{10},
+the number $2$. Evaluating the right branch of Figure~\ref{fig:example} first gives
+\[
+ b(2)=2b(1)+b(0)=3,\qquad b(6)=2b(3)+b(2)=2+3=5 .
+\]
+For all eight words of length three the calculation gives
+\[
+\begin{array}{c|rrrrrrrr}
+ \text{word}&000&001&010&011&100&101&110&111\\ \hline
+ \text{weight}&1&1&3&1&7&3&5&1
+\end{array}
+\]
+Their sum is $22$. Swapping the weights changes $b(6)$ to $7$ but
+leaves this sum unchanged.
+
+\lead{Why two sums agree through length three}
+Put $r=p+q$. The eight weights in the same order are
+$1,1,r,1,pr+q,r,p+qr,1$. Thus $S_3=4+3r+r^2$.
+The pairs $(2,2)$ and $(3,1)$ both have $r=4$. The next row separates
+them, as one sees by applying \eqref{binary} to the sixteen words.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cclrrrrr@{}}
+$(p,q)$ & Target index & Interpretation & $n=0$ & $1$ & $2$ & $3$ & $4$\\[2pt]\hline
+$(2,1)$ & $n$ & Large Schr\"oder paths &1&2&6&22&90\\
+$(2,2)$ & $n$ & Pairs from \seq{064062} &1&2&7&32&169\\
+$(3,1)$ & $n+1$ & Trees by generators &1&2&7&32&166\\
+$(3,3)$ & $n$ & Pairs from \seq{064063} &1&2&9&58&446
+\end{tabular}
+\end{center}
+\newpage
+\section{A polynomial for each word}
+\noindent To prove Theorem~\ref{thm:series}, observe that the only operation in \eqref{binary} beyond dropping the final bit is clearing
+a one. Record all successive clearings in a polynomial. Put
+\[
+ A(z)=1+(p-1)z,\quad B(z)=1+(q-1)z,\quad D(z)=(1+pz)(1+qz),
+\]
+and, suppressing the argument $z$, define
+\[
+ J_0=1,\qquad J_k=A\,b(k)+qz J_{c(k)}\quad(k>0).
+\]
+The recursion terminates after as many clearings as there are ones in $k$.
+For instance, clearing the ones of \texttt{110} gives \texttt{100} and then
+\texttt{000}. Hence
+\[
+ J_6=A\,b(6)+qz A\,b(4)+q^2z^2 .
+\]
+The constant coefficient of $J_k$ always recovers $b(k)$. The choice
+of $A$ makes the next identity hold even at the empty word.
+\lead{Appending a zero}
+We claim that
+\begin{equation}\label{even}
+ (1+pz)J_k=A\,b(k)+zJ_{2k}\qquad(k\ge0).
+\end{equation}
+At $k=0$ this says $1+pz=A+z$. For $k>0$, write $h=c(k)$.
+Doubling shifts every set bit one place to the left, so $c(2k)=2h$.
+Using \eqref{even} inductively at $h<k$ gives
+\[
+\begin{aligned}
+ (1+pz)J_k
+ &= A\,b(k)+z\bigl(p A\,b(k)+q(1+pz)J_h\bigr)\\
+ &= A\,b(k)+z\bigl(A(p\,b(k)+q\,b(h))+qzJ_{2h}\bigr)\\
+ &= A\,b(k)+zJ_{2k}.
+\end{aligned}
+\]
+\lead{Appending a one}
+Since $c(2k+1)=2k$, we have $J_{2k+1}=A\,b(k)+qzJ_{2k}$.
+Multiplication of \eqref{even} by $1+qz=B+z$ now gives
+\begin{equation}\label{pair}
+ D J_k= A B\, b(k)+z(J_{2k}+J_{2k+1}).
+\end{equation}
+This identity includes $k=0$ without applying the positive-even rule at zero.
+\lead{Summing over the children}
+Write $L_n(z)=\sum_{k<2^n}J_k(z)$, with all sums starting at zero.
+Appending one bit to each word of length $n$ in both possible ways gives
+every word of length $n+1$ exactly once. Hence
+\[
+ D L_n= A B S_n+z L_{n+1},\qquad L_0=1.
+\]
+Now $G=xD(G)$ determines one coefficient at a time, since each coefficient
+on the right uses earlier ones of $G$. Substitute $z=G$ in these polynomial
+identities, multiply by $x^n$, and sum from $0$ through $N-1$. The result is
+\[
+\begin{aligned}
+ A(G)B(G)\sum_{n=0}^{N-1} x^n S_n
+ &= D(G)\sum_{n=0}^{N-1}\bigl(x^n L_n(G)-x^{n+1}L_{n+1}(G)\bigr)\\
+ &= D(G)\bigl(1-x^N L_N(G)\bigr).
+\end{aligned}
+\]
+For any fixed degree $d$ take $N>d$. The final term containing $L_N$ vanishes
+in that degree. Both factors of $A(G)B(G)$ have constant term one, so division
+by their product proves \eqref{main}. No restriction on $p-q$, $p$ or $q$ is
+needed.\hfill$\square$
+
+\lead{A check at zero weights}
+If $p=q=0$, the rule gives zero for every positive even index.
+A word therefore contributes precisely when stripping all its final
+ones leaves only zeros. The $n+1$ words of the form $0^{n-i}1^i$,
+$0\le i\le n$, each have weight one. Equation \eqref{main} gives
+$G=x$ and $S=(1-x)^{-2}$, in agreement with the count.
+\newpage
+\section{Identifying the four sequences}
+\noindent We prove Corollary~\ref{cor:four} by deriving each target series from its counting
+rule or published definition. Uniqueness is coefficient by coefficient.
+\lead{The line $q=1$}
+Set $Y=xS$. By \eqref{main}, $Y=G/(1+(p-1)G)$. Substituting
+$G=Y/(1-(p-1)Y)$ into $G=x(1+pG)(1+G)$ gives
+\begin{equation}\label{qone}
+ Y\bigl(1-(p-1)Y\bigr)=x(1+Y)\bigl(1-(p-2)Y\bigr).
+\end{equation}
+\lead{$(2,1)$ \enspace Large Schr\"oder paths}
+Equation \eqref{qone} gives $S=1+xS+xS^2$ after cancelling a common
+factor $x$ by coefficient shift. Consider paths from $(0,0)$ to $(n,n)$
+using east, north and northeast steps, staying weakly below the diagonal
+\cite{paths}. A nonempty path begins either with a northeast step followed
+by any such path, or with an east step. In the second case the north step of
+first return to the diagonal separates a translated path inside the first
+excursion from an arbitrary suffix. Including the empty path gives
+$R=1+xR+xR^2$. Hence $S=R$ and $S_n(2,1)=\seq{006318}(n)$.
+\lead{$(3,1)$ \enspace Trees by generators}
+In Bower's \seq{108524} a generator is a leaf or a vertex with exactly
+one child \cite{trees}. A finite ordered rooted tree with $\ell$ leaves has
+at most $\ell-1$ vertices of outdegree at least two, by summing outdegrees.
+Thus each generator count gives only finitely many trees. Let $P$ mark
+generators by $x$, with $P(0)=0$. Splitting at the root into a leaf, a unary
+root, or an ordered list of $j\ge2$ subtrees gives
+\[
+ P=x+xP+\sum_{j\ge2}P^j=x+xP+\frac{P^2}{1-P},
+ \qquad P=x+(2-x)P^2.
+\]
+Only $j\le m$ affects degree $m$. The quadratic agrees with \eqref{qone}
+at $p=3$, so $P=Y=xS$. In particular the single leaf gives $[x]P=1$.
+The shift follows from $S_n(3,1)=\coef{n+1}P=\seq{108524}(n+1)$.
+\lead{The diagonal $p=q=d$}
+Let $\cat(u)=1+u\cat(u)^2$ be the Catalan series.
+Put $C=1+dG$. Then $G=xC^2$, so $C=\cat(dx)$ and
+$1+(d-1)G=C-G=C(1-xC)$. Thus
+\begin{equation}\label{diag}
+ S=U_d(x)^2,\qquad U_d(x)=\frac{1}{1-x\cat(dx)}.
+\end{equation}
+For positive integers $d$, $U_d$ counts Dyck paths by semilength, with $d$ colors
+for each rise starting above ground. Callan gives this interpretation at
+$d=2$ in \seq{064062} \cite{lang}. Each first-return excursion contributes
+$x\cat(dx)$, since all interior rises are colored. Concatenating excursions
+gives $U_d$, including the empty path. Equivalently, if $u_n=[x^n]U_d$
+and $c_n=[x^n]\cat(x)$, the first excursion gives
+\[
+ u_0=1,\qquad u_{n+1}=\sum_{i=0}^{n}d^i c_i u_{n-i}.
+\]
+Here $i$ counts the rises strictly inside that excursion.
+\lead{$(2,2)$ and $(3,3)$ \enspace Ordered pairs}
+Lang gives $U_2$ for \seq{064062} and $U_3$ for \seq{064063}
+\cite{lang,aw}. Their self-convolutions count ordered pairs of combined
+semilength $n$, with one empty pair at zero. By \eqref{diag},
+$S_n(2,2)=\seq{115197}(n)$ and $S_n(3,3)=\seq{116867}(n)$,
+respectively.\hfill$\square$
+\newpage
+\section{A second proof using trailing zeros}
+\noindent Append $j$ trailing zeros and sum the resulting weights. For $q=1$,
+these columns appear in posts by kthxbye \cite{dx}, who also observed
+the matches with \seq{006318} and \seq{108524}. Indeed, iterating
+\eqref{binary} at $q=1$ gives the rule in those posts with
+geometric weights,
+\[
+ b(2^j(2k+1))=\sum_{i=0}^j p^{j-i}b(2^i k).
+\]
+Taylor \cite{taylor} uses related states for individual words.
+For arbitrary $p,q$, put
+\[
+ f(n,j)=\sum_{k=0}^{2^n-1} b(2^j k),\qquad H_j=\sum_{n\ge0}f(n,j)x^n.
+\]
+Then $H_0=S$ and $f(0,j)=1$ for \emph{every} $j$. Splitting the next row
+by parity gives $f(n+1,0)=f(n,0)+f(n,1)$. In column $j$ the odd part
+is $f(n+1,j)-f(n,j+1)$. The least set bit of $2^j(2k+1)$ has value $2^j$,
+so even for $k=0$ we have
+\[
+ b(2^{j+1}(2k+1))=p\,b(2^j(2k+1))+q\,b(2^{j+1}k).
+\]
+Sum over $k<2^n$ and restore the even part in column $j+1$. This gives
+\[
+ f(n+1,j+1)= f(n,j+2)+p f(n+1,j)+(q-p) f(n,j+1).
+\]
+In generating functions the two transitions become
+\begin{equation}\label{columns}
+ \begin{aligned}
+ (1-x)S&=1+xH_1,\\
+ (1-(q-p)x)H_{j+1}&=1-p+xH_{j+2}+pH_j.
+ \end{aligned}
+\end{equation}
+\lead{Eliminating the higher columns}
+Let $T$ be the unique zero-constant solution of
+$T=x+(q-p)xT+pT^2$. Each positive degree is determined by preceding
+ones. Put $K=1-pT-(q-p)x$, so $TK=x$, and set
+$M_j=K H_{j+1}-pH_j$. Equation \eqref{columns} gives
+\[
+ M_j=1-p+T M_{j+1}.
+\]
+Indeed $T M_{j+1}=xH_{j+2}-pT H_{j+1}$. Now
+$E_j=(1-T)M_j-(1-p)$ satisfies $E_j=T E_{j+1}$. For every $N$ we
+therefore have $E_j=T^N E_{j+N}$, whose coefficients below degree $N$
+vanish. Thus $E_j=0$ for all $j$.
+Since $T M_0=(1-x-pT)S-1$, the equality $E_0=0$ implies
+\begin{equation}\label{joint}
+ (1-T)(1-x-pT)S=1-pT.
+\end{equation}
+\lead{Recovering symmetry}
+With $G$ as in the theorem, $T=x(1+qG)=G/(1+pG)$.
+Indeed $1-pT=1/(1+pG)$ for this candidate, and
+$T(1-pT)=x(1+(q-p)T)$ verifies its equation. Now
+\[
+ (1+pG)(1-T)=1+(p-1)G,\quad
+ D(G)(1-x-pT)=1+(q-1)G.
+\]
+Substituting in \eqref{joint} gives \eqref{main}.
+\lead{The kernel substitution}
+Equivalently, sum \eqref{columns} in $j$ with $F=\sum_{j\ge0}H_j t^j$.
+Multiplying the second line by $t^{j+2}$ and using the first gives
+\[
+ \bigl(t(1-pt)-x(1+(q-p)t)\bigr)F
+ =\frac{t(1-pt)}{1-t}-x(1-(p+1-q)t)S .
+\]
+Set $t=T$. Only terms $x^nt^j$ with $n+j\le d$ affect degree $d$.
+The left side vanishes. Use $T(1-pT)=x(1+(q-p)T)$ and cancel $x$ to get
+\[
+ (1-T)(1-(p+1-q)T)S=1+(q-p)T .
+\]
+This agrees with \eqref{joint} since
+$(1+(q-p)T)(1-x-pT)=(1-pT)(1-(p+1-q)T)$.
+\newpage
+\section{Relation to earlier work}\label{prior}
+\noindent Kurkov added the four sums to \seq{347205} on 6 September 2021,
+after creating the entry on 23 August. They are grouped as conjectures in
+revision 67 \cite{kurkov}. There is also a connection with the generalized
+Catalan array in Lang's \seq{064094} \cite{lang}, which records a relation
+between its columns and exclusion-process normalizations.
+\lead{An older word recurrence}
+A related rule occurs in the totally asymmetric simple exclusion process with
+open boundaries. Write $\bb(w)=b([w]_2,p,q)$, reading the most significant
+bit first. At the rightmost one, \eqref{binary} becomes
+\[
+ \bb(w10^r)=p\,\bb(w10^{r-1})+q\,\bb(w0^r)\qquad(r\ge1).
+\]
+In fact, removing the last zero leaves $w10^{r-1}$, and clearing its
+rightmost one leaves $w0^r$. Also $\bb(w1)=\bb(w)$ and $\bb(0^r)=1$.
+If $w$ has $a$ ones and $b_0$ zeros, put
+$f(w)=p^a q^{b_0}\bb(w)$. Then $f(\varnothing)=1$ and
+\[
+ f(w1)=p f(w),\quad f(0^r)=q^r,\quad
+ f(w10^r)=pq\bigl(f(w10^{r-1})+f(w0^r)\bigr).
+\]
+These are the configuration weights with rates $\alpha=p$, $\beta=q$
+in Derrida and Evans \cite[Appendix A]{de}, who credit Derrida, Domany and
+Mukamel \cite{ddm}. The scaling is polynomial. It need not be inverted
+when a parameter vanishes.
+\lead{The weighted length series}
+For positive $p,q$ use the normalized matrix functional in \cite{dehp} with
+$\langle1\rangle=1$. Its two letters obey
+\[
+ DE=D+E,\qquad \langle E W\rangle=p^{-1}\langle W\rangle,\quad
+ \langle W D\rangle=q^{-1}\langle W\rangle.
+\]
+Here $W$ is any word in the two letters. Replace a one by $D_*=qD$ and a zero by $E_*=pE$.
+Then $D_* E_*=pD_*+qE_*$. Reducing the rightmost $10$ and using the
+boundary rules proves that the evaluation of each scaled word is $\bb(w)$.
+Thus, using the convention of Blythe and Evans \cite[(4.19)]{be},
+\[
+ S_n=p^n F_{n+1}(q/p),\qquad
+ F_N(u)=\big\langle(uD+E)^{N-1}\big\rangle .
+\]
+The shift counts the $N-1$ binary positions in that formulation. In particular
+their length series $F(u,z)=\sum_{N\ge1} z^{N-1}F_N(u)$ gives $S(x)=F(q/p,px)$.
+For a direct check set $U=G/(1+qG)$ and $V=G/(1+pG)$.
+Then $U-pUV=V-qUV=x$, giving
+\[
+ (1-U D_*)(1-V E_*)=1-x(D_*+E_*).
+\]
+Invert in reverse order. Every word $E_*^iD_*^j$ evaluates to one, so
+$S=1/((1-U)(1-V))$, precisely \eqref{main}. Thus the joint series is
+already implicit in the published weighted enumeration. The arguments in Sections~3--5 derive the four OEIS identifications
+directly from the binary rules.
+
+\lead{The two normalizations}
+The factors in the configuration and matrix formulas occur in opposite
+orders. If $w$ has $a$ ones and $b_0$ zeros, then
+\[
+ f(w)=p^a q^{b_0}\bb(w),\qquad
+ \bb(w)=q^a p^{b_0}\langle w(D,E)\rangle.
+\]
+Their product of scale factors is $(pq)^{a+b_0}$. At $w=\mathtt{110}$,
+for instance, $\bb(w)=p+q(p+q)$, which distinguishes the two parameters
+even though the length sum is symmetric. For a related enumeration
+at a fixed number of ones via Catalan tableaux, see Mandelshtam
+\cite[(6.3)]{mand}.
+\newpage
+\section{Verification}
+The accompanying Lean~4 development works with integer coefficients.
+It proves that the valuation in \eqref{binary} is the largest exponent
+with the required divisibility, that the subtraction is exact and that
+the recurrence determines a unique function. Power series are coefficient
+sequences with the Cauchy product.
+
+Lean proves existence and uniqueness for $G$ in Theorem~\ref{thm:series}.
+The formal proof of Section~3 evaluates $J_k$ at $G$ as it is
+constructed. Separately, the column argument of Section~5 proves
+\eqref{joint} and then \eqref{main}. The four coefficient theorems use
+the column argument. They cover every $n\ge0$, including the shift
+for \seq{108524}. The formalization constructs the target sequences
+independently and proves uniqueness for the first-return, Catalan,
+colored excursion and finite child-arity recurrences. The correspondence
+with concrete paths and trees, the extension to arbitrary commutative
+rings, the bivariate substitution and the historical comparison are
+written arguments.
+
+As a numerical check, for every pair we compared direct binary
+enumeration, counting by paths or forests, and truncated series through
+$n=19$. The two middle rows of the table in Section~2 first differ at
+$n=4$. Individual words also test the order of the two parameters,
+which the sums alone cannot detect.
+
+\section*{AI assistance}
+Apoorv Lathey selected the four conjectures. OpenAI Codex and parallel AI agents
+developed and checked the proofs, investigated earlier work, prepared the
+Lean formalization and numerical tests, and drafted and revised the text
+and diagram.
+
+\begingroup
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\bibitem{kurkov}
+M. Kurkov, \seq{347205}, OEIS, 23 Aug 2021.
+\href{https://oeis.org/history?seq=A347205\&start=60}{Rev.~6}, 6 Sep 2021.
+\href{https://oeis.org/history?seq=A347205}{Rev.~67}, 15 Mar 2026. See also \seq{007814}.
+\bibitem{paths}
+N. J. A. Sloane, \seq{006318}, OEIS. Path interpretation by D. Callan, 14 Mar 2004.
+\bibitem{trees}
+C. G. Bower, \seq{108524}, OEIS, 7 Jun 2005.
+\bibitem{lang}
+W. Lang, \seq{064062}, \seq{064063} and \seq{064094}, OEIS, 13 Sep 2001.
+Colored paths in \seq{064062} by D. Callan, 30 Mar 2007.
+\seq{115197}, 23 Feb 2006, and \seq{116867}, 24 Mar 2006.
+\bibitem{aw}
+J. Abate and W. Whitt,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL14/Whitt/whitt6.pdf}{Brownian motion and the generalized Catalan numbers},
+\textit{J. Integer Seq.} \textbf{14} (2011), 11.2.6, (4), (32) and examples following (34).
+\bibitem{dx}
+kthxbye, \href{https://dxdy.ru/topic154347.html}{discussion of experiments with binary sums} (in Russian),
+dxdy, 21--22 May 2023.
+\bibitem{taylor}
+P. Taylor, \href{https://mathoverflow.net/a/470752}{answer to MathOverflow question 470580}, 7 May 2024.
+\bibitem{de}
+B. Derrida and M. R. Evans, \href{https://hal.science/jpa-00246724}{Exact correlation functions in an asymmetric exclusion model with open boundaries},
+\textit{J. Phys. I France} \textbf{3} (1993), 311--322, (A1)--(A4).
+\bibitem{ddm}
+B. Derrida, E. Domany and D. Mukamel,
+\href{https://link.springer.com/article/10.1007/BF01050430}{An exact solution of a one-dimensional asymmetric exclusion model with open boundaries},
+\textit{J. Stat. Phys.} \textbf{69} (1992), 667--687.
+\bibitem{dehp}
+B. Derrida, M. R. Evans, V. Hakim and V. Pasquier,
+\href{https://doi.org/10.1088/0305-4470/26/7/011}{Exact solution of a 1D asymmetric exclusion model using a matrix formulation},
+\textit{J. Phys. A} \textbf{26} (1993), 1493--1517, (7)--(10).
+\bibitem{be}
+R. A. Blythe and M. R. Evans,
+\href{https://arxiv.org/abs/0706.1678}{Nonequilibrium steady states of matrix product form: a solver's guide},
+\textit{J. Phys. A} \textbf{40} (2007), R333--R441, (4.19)--(4.27).
+\bibitem{mand}
+O. Mandelshtam, \href{https://arxiv.org/abs/1310.7059}{A determinantal formula for Catalan tableaux and TASEP probabilities},
+\textit{J. Combin. Theory Ser. A} \textbf{132} (2015), 120--141.
+\end{thebibliography}
+\endgroup
+\end{document}

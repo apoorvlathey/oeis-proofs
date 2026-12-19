@@ -1,0 +1,183 @@
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+db6d6ad5495400df277183cccb03e27c768a80f55409cead7dcc1379ee32fc11 Weighted/Binary.lean
+68d50c59ffa14abc592f9361fb06497304c68464dcf1aeb72c09c58f0f507c4b Weighted/Series.lean
+b3a67e4b54ad369f5b621f05f64225bf6d597cbb146b04aebba063113a8ff332 Weighted/Fixed.lean
+263bd70758d8ed4bb133deda47e8729b52e415935e157ae12b12f010836a47ab Weighted/Kernel.lean
+b0f71ce404e7d78acd73ba0b8cd0ec0325a31e71f23c5644ec42004f2ed298cd Weighted/Catalan.lean
+c563d8402f9325e38144f9253f868d20fb6fffbbbcac8620849496beea92718a Weighted/Trees.lean
+b5dab182493c9817fe80142658ffa6e146cb82a8e07d16e236d255ebdb560b79 Weighted/Special.lean
+b226540366627b5824b364a3ed9d814ab2be2ae92425ceb8af34a841772009e7 Weighted/Symmetry.lean
+8c49b2725f6a9eaf03e96c5a8e35de8d68e8e16843649d710c8703c50469bd49 Weighted/Four.lean
+fb59b7f5ff83413ab3639f675d5678a2fc4213a0d85e29b433bcf61caad9a1bf Weighted/Characterizations.lean
+37b516fef71b0ed521880980f58ace7a26e388040416c9a088502c5bba4d3528 Weighted/Telescope.lean
+8de942f3d0044229e214b3759115fae7cc8ee6390d4da3e17e7df11d6b8113ad Weighted.lean
+6b8e73af53e95da0082b5fa6d65cda58a8b586fbbc19a191f5582e0f80bfb3e9 Audit.lean
+Weighted.v2_spec {n : ℕ} (hn : 0 < n) : 2 ^ Weighted.v2 n ∣ n ∧ ∀ (e : ℕ), 2 ^ e ∣ n → e ≤ Weighted.v2 n
+Weighted.existsUnique_binary (p q : ℤ) : ∃! w, Weighted.IsBinary p q w
+Weighted.f_step (p q : ℤ) (n j : ℕ) :
+  Weighted.f p q (n + 1) (j + 1) =
+    Weighted.f p q n (j + 2) + p * Weighted.f p q (n + 1) j + (q - p) * Weighted.f p q n (j + 1)
+Weighted.G_eq (p q : ℤ) : Weighted.G p q = Weighted.Series.X * (1 + ↑p * Weighted.G p q) * (1 + ↑q * Weighted.G p q)
+Weighted.existsUnique_G (p q : ℤ) : ∃! z, z = Weighted.Series.X * (1 + ↑p * z) * (1 + ↑q * z)
+Weighted.joint (p q : ℤ) :
+  (1 - Weighted.T p q) * (1 - Weighted.Series.X - ↑p * Weighted.T p q) * Weighted.S p q = 1 - ↑p * Weighted.T p q
+Weighted.q_one (p : ℤ) :
+  Weighted.Series.X * Weighted.S p 1 * (1 - (↑p - 1) * (Weighted.Series.X * Weighted.S p 1)) =
+    Weighted.Series.X * (1 + Weighted.Series.X * Weighted.S p 1) * (1 + (2 - ↑p) * (Weighted.Series.X * Weighted.S p 1))
+Weighted.diagonal (p : ℤ) : Weighted.S p p = Weighted.genSeries p ^ 2
+Weighted.Telescope.exists_G (p q : ℤ) : ∃ z, z = Weighted.Series.X * (1 + ↑p * z) * (1 + ↑q * z)
+Weighted.joint_symmetric (p q : ℤ) :
+  (1 + (↑p - 1) * Weighted.G p q) * (1 + (↑q - 1) * Weighted.G p q) * Weighted.S p q =
+    (1 + ↑p * Weighted.G p q) * (1 + ↑q * Weighted.G p q)
+Weighted.symmetric (p q : ℤ) : Weighted.S p q = Weighted.S q p
+Weighted.schroeder_succ (n : ℕ) :
+  Weighted.schroeder.c (n + 1) =
+    Weighted.schroeder.c n + ∑ i ∈ Finset.range (n + 1), Weighted.schroeder.c i * Weighted.schroeder.c (n - i)
+Weighted.gen_succ (p : ℤ) (n : ℕ) :
+  Weighted.gen p (n + 1) = ∑ i ∈ Finset.range (n + 1), p ^ i * Weighted.cat i * Weighted.gen p (n - i)
+Weighted.trees_arity (n : ℕ) (hn : 1 ≤ n) :
+  Weighted.trees.c n =
+    (Weighted.Series.X + Weighted.Series.X * Weighted.trees).c n +
+      ∑ i ∈ Finset.range (n - 1), (Weighted.trees ^ (i + 2)).c n
+Weighted.sum_21 (n : ℕ) : ∑ k ∈ Finset.range (2 ^ n), Weighted.b 2 1 k = Weighted.A006318 n
+Weighted.sum_22 (n : ℕ) : ∑ k ∈ Finset.range (2 ^ n), Weighted.b 2 2 k = Weighted.A115197 n
+Weighted.sum_31 (n : ℕ) : ∑ k ∈ Finset.range (2 ^ n), Weighted.b 3 1 k = Weighted.A108524 (n + 1)
+Weighted.sum_33 (n : ℕ) : ∑ k ∈ Finset.range (2 ^ n), Weighted.b 3 3 k = Weighted.A116867 n
+Weighted.initial : Weighted.A006318 0 = 1 ∧ Weighted.A115197 0 = 1 ∧ Weighted.A108524 1 = 1 ∧ Weighted.A116867 0 = 1
+Weighted.four (w : ℕ → ℤ → ℤ → ℤ) (h0 : ∀ (p q : ℤ), w 0 p q = 1)
+  (ho : ∀ (r : ℕ) (p q : ℤ), w (2 * r + 1) p q = w r p q)
+  (he : ∀ (r : ℕ) (p q : ℤ), 0 < r → w (2 * r) p q = p * w r p q + q * w (r - 2 ^ Weighted.v2 r) p q) (n : ℕ) :
+  ∑ k ∈ Finset.range (2 ^ n), w k 2 1 = Weighted.A006318 n ∧
+    ∑ k ∈ Finset.range (2 ^ n), w k 2 2 = Weighted.A115197 n ∧
+      ∑ k ∈ Finset.range (2 ^ n), w k 3 1 = Weighted.A108524 (n + 1) ∧
+        ∑ k ∈ Finset.range (2 ^ n), w k 3 3 = Weighted.A116867 n
+Weighted.four_nat (w : ℕ → ℕ → ℕ → ℕ) (h0 : ∀ (p q : ℕ), w 0 p q = 1) (ho : ∀ (r p q : ℕ), w (2 * r + 1) p q = w r p q)
+  (he : ∀ (r p q : ℕ), 0 < r → w (2 * r) p q = p * w r p q + q * w (r - 2 ^ Weighted.v2 r) p q) (n : ℕ) :
+  ↑(∑ k ∈ Finset.range (2 ^ n), w k 2 1) = Weighted.A006318 n ∧
+    ↑(∑ k ∈ Finset.range (2 ^ n), w k 2 2) = Weighted.A115197 n ∧
+      ↑(∑ k ∈ Finset.range (2 ^ n), w k 3 1) = Weighted.A108524 (n + 1) ∧
+        ↑(∑ k ∈ Finset.range (2 ^ n), w k 3 3) = Weighted.A116867 n
+Weighted.targets_exist :
+  Weighted.FirstReturn Weighted.schroeder.c ∧
+    Weighted.CatalanRule Weighted.cat ∧
+      (∀ (p : ℤ), Weighted.Excursions p Weighted.cat (Weighted.gen p)) ∧ Weighted.ByArity Weighted.trees
+Weighted.from_recurrences (w21 w22 w31 w33 r d h k : ℕ → ℤ) (y : Weighted.Series) (bw21 : Weighted.IsBinary 2 1 w21)
+  (bw22 : Weighted.IsBinary 2 2 w22) (bw31 : Weighted.IsBinary 3 1 w31) (bw33 : Weighted.IsBinary 3 3 w33)
+  (hr : Weighted.FirstReturn r) (hd : Weighted.CatalanRule d) (hh : Weighted.Excursions 2 d h)
+  (hk : Weighted.Excursions 3 d k) (hy : Weighted.ByArity y) (n : ℕ) :
+  ∑ i ∈ Finset.range (2 ^ n), w21 i = r n ∧
+    ∑ i ∈ Finset.range (2 ^ n), w22 i = ∑ i ∈ Finset.range (n + 1), h i * h (n - i) ∧
+      ∑ i ∈ Finset.range (2 ^ n), w31 i = y.c (n + 1) ∧
+        ∑ i ∈ Finset.range (2 ^ n), w33 i = ∑ i ∈ Finset.range (n + 1), k i * k (n - i)
+'Weighted.v2_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.lowbit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.lowbit_pow_mul_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.b_isBinary' depends on axioms: [propext, Quot.sound]
+'Weighted.IsBinary.eq_b' depends on axioms: [propext, Quot.sound]
+'Weighted.existsUnique_binary' depends on axioms: [propext, Quot.sound]
+'Weighted.f_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.f_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.f_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.f_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.S_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.H_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.H_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.T_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.A_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.A_elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.joint_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.G_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.G_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.existsUnique_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.T_of_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.joint_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.cat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.cat_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.catAt_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.catAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.gen_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.gen_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.genSeries_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.gen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.conv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_reversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.forests_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_pow_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_arity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.trees_arity_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.diagonal_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.q_one_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.q_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.schroeder_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.schroeder_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.schroeder_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.schroeder_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.tree_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.sum_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.sum_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.tree_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.sum_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.sum_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.four_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.schroeder_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.cat_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.gen_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.targets_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.from_recurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.ext' depends on axioms: [Quot.sound]
+'Weighted.Series.zero_c' does not depend on any axioms
+'Weighted.Series.one_zero' does not depend on any axioms
+'Weighted.Series.one_succ' does not depend on any axioms
+'Weighted.Series.add_c' does not depend on any axioms
+'Weighted.Series.neg_c' does not depend on any axioms
+'Weighted.Series.mul_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.mul_zero_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.mul_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.sub_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.C_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.cast_mul_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.X_zero' does not depend on any axioms
+'Weighted.Series.X_mul_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.X_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.same' does not depend on any axioms
+'Weighted.Series.Agree.add' does not depend on any axioms
+'Weighted.Series.Agree.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.Agree.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.Agree.lift_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.root_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Series.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Weighted.Telescope.symmetric_formula (p q : ℤ) (G : Weighted.Series)
+  (hg : G = Weighted.Series.X * (1 + ↑p * G) * (1 + ↑q * G)) :
+  (1 + (↑p - 1) * G) * (1 + (↑q - 1) * G) * { c := fun n => ∑ k ∈ Finset.range (2 ^ n), Weighted.b p q k } =
+    (1 + ↑p * G) * (1 + ↑q * G)
+Weighted.Telescope.sum_swap (p q : ℤ) (n : ℕ) :
+  ∑ k ∈ Finset.range (2 ^ n), Weighted.b p q k = ∑ k ∈ Finset.range (2 ^ n), Weighted.b q p k
+'Weighted.Telescope.J_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Telescope.J_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Telescope.J_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Telescope.J_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Telescope.L_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Telescope.symmetric_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Telescope.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Telescope.exists_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.Telescope.sum_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 13 fresh Lean inputs, 104 axiom reports.
+Axiom union: Classical.choice, Quot.sound, propext
