@@ -1,0 +1,535 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={A Combinatorial Proof of Kurkov's Binary Recurrence for Increasing Rooted Block Graphs},
+pdfauthor={Apoorv Lathey},pdfsubject={A combinatorial proof for OEIS A007549},
+pdfkeywords={block graphs, increasing trees, set partitions, binary recurrence}}
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{.175in}
+\setlength{\evensidemargin}{.175in}
+\setlength{\textheight}{8.96in}
+\setlength{\topmargin}{-.30in}
+\setlength{\headsep}{.23in}
+\setlength{\parskip}{1.1pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\A}[1]{\href{https://oeis.org/A#1}{\texttt{A#1}}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\title[Kurkov's binary recurrence for block graphs]{A Combinatorial Proof of Kurkov's Binary\\
+Recurrence for Increasing Rooted Block Graphs}
+\author{Apoorv Lathey}
+\date{19 December 2026}
+\begin{document}
+\begin{abstract}
+Mikhail Kurkov conjectured in July 2024 that a binary recurrence gives the
+number of increasing rooted block graphs on $n$ vertices. We prove that
+each summand counts graphs with a prescribed set of block maxima. For $n\ge2$ the
+largest label is always a maximum, and the remaining maxima give the
+$n-2$ bits. Deleting the largest vertex explains both terms of the
+recurrence. A bit-flipping bijection recovers the block-count polynomial.
+We also give an interpretation by leaf labels, a weighted partition
+formula and a quadratic arithmetic algorithm for one summand. A Lean~4
+formalization proves the graph correspondence, the summand formula and
+the polynomial identity.
+\end{abstract}
+\maketitle
+
+\section{The conjecture}
+
+Let $\G_n$ consist of the connected simple graphs on $[n]=\{1,\ldots,n\}$
+rooted at $1$ in which every block is complete and labels increase along
+each shortest path from the root. Equivalently, if adjacent vertices have
+different distances from $1$, the more distant one has the larger label.
+Edges within a level are allowed. A block is a maximal connected subgraph
+on at least two vertices that remains connected after deletion of any one
+vertex. Such a subgraph is induced, since adding an edge preserves this
+property. Bridges count as blocks. The singleton has none.
+
+The numbers $a_n=|\G_n|$ form \A{007549}. The sequence occurs as S47 in
+Bernstein and Sloane \cite{bs}. N.~J.~A.~Sloane's OEIS entry credits the graph
+description to Christian G.~Bower in 1998 \cite{oeis}. Chapoton's triangle
+\A{078341} gives a polynomial refinement \cite{chap}. On 21 July 2024
+Mikhail Kurkov \cite{kurkov} proposed the binary sum
+\begin{equation}\label{eq:sum}
+ a_1=1,\qquad a_n=\sum_{0\le j<2^{n-2}}b(j) \quad (n\ge2).
+\end{equation}
+Write $R(i,k)=\lfloor i/2^k\rfloor\bmod 2$ and $z_k(i)=1-R(i,k)$ for $i,k\ge0$.
+For $i>0$ let $L(i)=\lfloor\log_2 i\rfloor$ and $f(i)=i-2^{L(i)}$.
+Kurkov's recurrence is $b(0)=1$ and
+\begin{equation}\label{eq:literal}
+ b(i)=(L(i)+2)b(f(i))+
+ \sum_{k=0}^{L(i)-1}z_k(i)\,b\bigl(f(i)+2^k z_k(i)\bigr).
+\end{equation}
+Let $S(j)=\{k\ge0:R(j,k)=1\}$, including $S(0)=\varnothing$.
+For $0\le j<2^m$ the lower $m$ digits of $2^m+j$ are those of $j$.
+Hence \eqref{eq:literal} is exactly
+\begin{equation}\label{eq:high}
+ b(2^m+j)=(m+2)b(j)+\sum_{\substack{0\le k<m\\k\notin S(j)}}b(j+2^k).
+\end{equation}
+Each addition sets a zero bit without carry. Every argument on the right
+is less than $2^m$, which also proves uniqueness.
+
+\section{The individual summands}
+
+Write $\M(G)=\{\max B:B\text{ is a block of }G\}$. A word of length $m$
+will be read with position zero at the right, with leading zeros allowed.
+
+\begin{theorem}\label{thm:main}
+For $m\ge0$ and $0\le j<2^m$,
+\begin{equation}\label{eq:fiber}
+ b(j)=\#\bigl\{G\in\G_{m+2}:\M(G)=\{m+2\}\cup\{k+2:k\in S(j)\}\bigr\}.
+\end{equation}
+In particular, Kurkov's identity \eqref{eq:sum} holds.
+\end{theorem}
+
+\subsection*{Structure of the graphs}
+Form a bipartite graph with one node for each vertex and one for each
+block, joined by incidence. It is a tree. Indeed, every edge belongs to a
+block and the original graph is connected. Two distinct blocks meet in at
+most one vertex, since a union sharing two vertices stays connected after
+any single deletion. A cycle of blocks joined through distinct vertices
+also gives such a union. Deleting a joining vertex leaves a route around
+the other side of the cycle, contrary to maximality of the blocks.
+
+Root the incidence tree at $1$. In each block call the vertex toward the
+root the parent, and call the other vertices its children. Each passage
+from parent to child takes one edge in the original clique. Every path
+from the root must pass through the successive separating vertices of the
+incidence route. Thus these parent steps give the unique shortest path.
+A block's parent is smaller than all its children. Every nonroot vertex
+is a child in exactly one block, so the maxima of different blocks are
+distinct. The largest label is a child and is always a block maximum for
+$n\ge2$.
+
+\begin{lemma}\label{lem:insert}
+Every graph in $\G_{n+1}$, for $n\ge1$, is obtained uniquely from one
+in $\G_n$ by joining $n+1$ either to a single vertex or to precisely the
+vertices of one existing block.
+\end{lemma}
+\begin{proof}
+The largest vertex cannot be a parent. Its only incident block disappears
+on deletion if it is an edge, and otherwise shrinks to a clique of size at
+least two. The other blocks and parent relations are unchanged. Conversely
+a new edge at a single vertex adds one block, and enlarging a block adds
+one child there. Both preserve the incidence tree and the inequalities on
+labels. The lower neighbors of $n+1$ recover the choice, including the
+case when a triangle shrinks to an edge.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $C_m(j)$ for the count on the right of \eqref{eq:fiber}. The sole
+graph on two vertices is an edge, so $C_0(0)=1$. At stage $m$ put $n=m+2$.
+Insert $n+1$. The new bit $m$ records whether $n$ is still a block maximum.
+
+If this bit is zero, the unique block with maximum $n$ has grown. No other
+maximum changes. Hence $C_{m+1}(j)=C_m(j)$ for $0\le j<2^m$.
+
+If this bit is one, fix the lower bits to be $S(j)$. A new edge can start
+from any of the $n$ vertices of a graph counted by $C_m(j)$. Otherwise
+a block with some smaller maximum $k+2$ has grown. Its old maximum has
+disappeared, so $k\notin S(j)$. The predecessor must have the extra bit
+$k$ set, and each such predecessor has exactly one block to enlarge.
+Lemma~\ref{lem:insert} makes these cases disjoint and exhaustive. Thus
+\[
+ C_{m+1}(2^m+j)=(m+2)C_m(j)
+   +\sum_{\substack{0\le k<m\\k\notin S(j)}} C_m(j+2^k).
+\]
+Induction using \eqref{eq:high} proves \eqref{eq:fiber}. The words
+partition the graphs, and there is one graph on one vertex.
+\end{proof}
+
+\subsection*{A worked example on four vertices}
+Why does $b(2)$ count five graphs? On four vertices the word has two
+bits. Read it from the right. The right bit asks whether $2$ is a block
+maximum, and the left bit asks the same about $3$. A $1$ means yes and a $0$ means no. We leave $4$ out of
+the word because it is always a maximum. Thus the binary word
+$\mathtt{10}$, whose numerical value is $1\cdot 2+0\cdot 1=2$, asks
+for maxima $\{3,4\}$.
+
+To see where the five graphs come from, begin with the edge $\{1,2\}$.
+Inserting $3$ gives just three possibilities. Joining it to both endpoints
+makes a triangle, with maximum $3$ and word $\mathtt{0}$. Joining it to
+just one endpoint gives one of two trees. Each edge of a tree is a block,
+so the maxima are $2$ and $3$ and the word is $\mathtt{1}$.
+
+% Vector paths use PDF points. All vertex labels and bit words are TeX text.
+\begin{figure}[!ht]
+\centering
+\setlength{\unitlength}{1bp}
+\newcommand{\inkpath}[1]{\pdfliteral{q 1 J 1 j 0.18 0.23 0.29 RG 1.1 w #1 S Q}}
+\newcommand{\newpath}[1]{\pdfliteral{q 1 J 1 j 0.00 0.40 0.42 RG 2.1 w #1 S Q}}
+\newcommand{\disc}[1]{\pdfliteral{q #1
+  8 0 m 8 4.418 4.418 8 0 8 c -4.418 8 -8 4.418 -8 0 c
+  -8 -4.418 -4.418 -8 0 -8 c 4.418 -8 8 -4.418 8 0 c B Q}}
+\newcommand{\oldnode}[3]{\put(#1,#2){%
+  \disc{1 g 0.18 0.23 0.29 RG 1 w}\makebox(0,0){\sffamily\bfseries #3}}}
+\newcommand{\four}[2]{\put(#1,#2){%
+  \disc{0.77 0.93 0.91 rg 0.00 0.35 0.38 RG 1.8 w}%
+  \makebox(0,0){\sffamily\bfseries 4}}}
+\newcommand{\triad}{\inkpath{0 21 m -17 -8 l 17 -8 l h}%
+  \oldnode{0}{21}{1}\oldnode{-17}{-8}{2}\oldnode{17}{-8}{3}}
+\newcommand{\forked}{\inkpath{-17 -8 m 0 21 l 17 -8 l}%
+  \oldnode{0}{21}{1}\oldnode{-17}{-8}{2}\oldnode{17}{-8}{3}}
+\newcommand{\chainthree}{\inkpath{0 21 m -17 -8 l 12 -25 l}%
+  \oldnode{0}{21}{1}\oldnode{-17}{-8}{2}\oldnode{12}{-25}{3}}
+\newcommand{\growedge}{\newpath{0 21 m -34 14 l -17 -8 l}\four{-34}{14}}
+\newcommand{\stepArrow}{\inkpath{-14 0 m 14 0 l 8 4 m 14 0 l 8 -4 l}}
+\begin{picture}(434,218)
+  \put(0,205){\makebox(0,0)[l]{\sffamily\bfseries (a)\quad Attach 4 as a leaf}}
+  \put(434,205){\makebox(0,0)[r]{\sffamily Word \(\mathtt{0}\longrightarrow\mathtt{10}\)}}
+  \put(38,158){\triad}
+  \put(92,154){\stepArrow}
+  \put(145,158){\newpath{0 21 m 39 3 l}\triad\four{39}{3}}
+  \put(274,158){\newpath{-17 -8 m -42 -25 l}\triad\four{-42}{-25}}
+  \put(378,158){\newpath{17 -8 m 42 -25 l}\triad\four{42}{-25}}
+  \put(38,112){\makebox(0,0){\small\sffamily Triangle}}
+  \put(153,112){\makebox(0,0){\small\sffamily At 1}}
+  \put(264,112){\makebox(0,0){\small\sffamily At 2}}
+  \put(389,112){\makebox(0,0){\small\sffamily At 3}}
+  \pdfliteral{q 0.75 G 0.55 w 0 97 m 434 97 l 217 4 m 217 62 l S Q}
+  \put(0,80){\makebox(0,0)[l]{\sffamily\bfseries (b)\quad Enlarge the block \(\{1,2\}\)}}
+  \put(434,80){\makebox(0,0)[r]{\sffamily Word \(\mathtt{1}\longrightarrow\mathtt{10}\)}}
+  \put(38,38){\forked}
+  \put(100,38){\stepArrow}
+  \put(175,38){\growedge\forked}
+  \put(264,38){\chainthree}
+  \put(326,38){\stepArrow}
+  \put(401,38){\growedge\chainthree}
+\end{picture}
+\caption{Five ways to obtain the word \(\mathtt{10}\). Shading marks the new
+vertex and thick lines mark its edges. Each result has maxima \(3\) and \(4\).}
+\label{fig:four}
+\end{figure}
+
+\noindent\textbf{Three choices from the triangle.}
+Attach $4$ by a single edge to $1$, $2$ or $3$. The triangle keeps
+maximum $3$ and the new edge has maximum $4$. You can tell the three graphs apart
+by checking which vertex is adjacent to $4$.
+
+\noindent\textbf{One choice from each tree.}
+We need $2$ to stop being a maximum while $3$ remains one. In either
+tree the only way is to join $4$ to both $1$ and $2$. The edge
+$\{1,2\}$ becomes a triangle with maximum $4$, and the other edge
+keeps maximum $3$. This gives two more graphs. The neighbors of $4$ tell us how it was inserted, and deleting it
+recovers the starting graph. Thus each result is counted once, giving
+\[
+ b(2)=3b(0)+b(1)=3\cdot1+2=5.
+\]
+
+The same three starting graphs account for all four words.
+\[
+\renewcommand{\arraystretch}{1.14}
+\begin{array}{cclc}
+ \text{Word}&\text{Maxima}&\text{How to insert }4&\text{Count}\\ \hline
+ \mathtt{00}&\{4\}&\text{Enlarge the triangle}&1\\
+ \mathtt{01}&\{2,4\}&\text{Enlarge the edge containing 3 in either tree}&2\\
+ \mathtt{10}&\{3,4\}&\text{Use the two cases in Figure~\ref{fig:four}}&3+2=5\\
+ \mathtt{11}&\{2,3,4\}&\text{Attach a leaf at any vertex of either tree}&2\cdot3=6
+\end{array}
+\]
+Every graph belongs to exactly one row. Adding the counts gives
+\[
+ a_4=b(0)+b(1)+b(2)+b(3)=1+2+5+6=14.
+\]
+
+\clearpage
+\section{Grouping by Hamming weight}
+
+Put $\wt(j)=|S(j)|$ and let $q(G)$ denote the number of blocks. Define
+\[
+ P_m(x)=\sum_{j<2^m} b(j)x^{\wt(j)},\qquad
+ Q_n(x)=\sum_{G\in\G_n}x^{q(G)}.
+\]
+Here and below the indices $j$ are nonnegative. Theorem~\ref{thm:main}
+gives $Q_{m+2}=xP_m$, since one maximum is implicit. We can also recover
+this identity from two independent polynomial recurrences.
+
+\begin{proposition}\label{prop:polynomial}
+For $m\ge0$ and $n\ge1$,
+\begin{align}
+ P_0&=1, & P_{m+1}&=(1+(m+2)x)P_m+xP_m', \label{eq:P}\\
+ Q_1&=1, & Q_{n+1}&=nxQ_n+xQ_n'. \label{eq:Q}
+\end{align}
+\end{proposition}
+\begin{proof}
+The lower half of the binary row gives $P_m$, and the first term in
+\eqref{eq:high} gives $(m+2)xP_m$. For the remaining sum use the bijection
+\[
+ (j,k)\longmapsto(r,k)=(j+2^k,k),
+ \qquad 0\le j,r<2^m,\quad 0\le k<m,
+\]
+from pairs with bit $k$ zero to pairs with bit $k$ set. The inverse clears
+that bit by subtraction. Since $\wt(r)=\wt(j)+1$, keeping the position $k$
+counts each $r$ exactly $\wt(r)$ times. The contribution is therefore
+\[
+ \sum_{r<2^m}\wt(r)b(r)x^{\wt(r)}=xP_m'(x).
+\]
+For \eqref{eq:Q}, a graph with $q$ blocks admits $n$ new edges, each
+raising the block count by one, and $q$ enlargements preserving it.
+This gives $nx^{q+1}+qx^q$ per graph.
+\end{proof}
+
+Starting at $Q_2=x$, substitution of $Q_{m+2}=xP_m$ in \eqref{eq:Q}
+gives $Q_{m+3}=xP_{m+1}$ by \eqref{eq:P}. Evaluation at one recovers
+\eqref{eq:sum}. Equation \eqref{eq:Q} is the known row recurrence of
+Chapoton \cite{chap}. In the indexing of \A{078341},
+$[x^q]Q_n=T(n-1,q)$. For example $Q_5=x+18x^2+46x^3+24x^4$.
+
+\section{Two further interpretations}
+
+\subsection*{Omitting a fixed block}
+Every graph in $\G_n$ for $n\ge2$ has the edge $\{1,2\}$, since the
+parent of $2$ must be $1$. Write $B_*$ for its block. The two sets
+\begin{equation}\label{eq:two}
+ \{\max B-2:\max B<n\},\qquad
+ \{\max B-3:B\ne B_*\}
+\end{equation}
+have identical distributions on $\G_n$. Indeed, all maxima other than
+that of $B_*$ are at least $3$. In the second encoding the new bit is
+absent exactly when $B_*$ grows. A new edge adds the bit with $n$
+possible parents. Growing any other block replaces its old bit by the
+new one. This gives the same two recursions for the counts and the same
+empty initial word. For
+blocks $\{1,2,4\}$ and $\{2,3\}$ the sets in \eqref{eq:two} are
+$\{1\}$ and $\{0\}$, respectively.
+
+\newpage
+\subsection*{Leaves of increasing trees}
+Consider increasing trees on $[n]$ rooted at $1$, with the children at the
+root linearly ordered and the children at each other vertex cyclically
+ordered. Cyclic orders are taken up to rotation, with orientation retained.
+Equivalently, the root carries a list of increasing mobiles in the sense of
+Bergeron, Flajolet and Salvy \cite{bfs}.
+
+\begin{proposition}
+For $n\ge2$ there is a bijection from $\G_n$ to these trees that takes
+the set of block maxima to the set of leaf labels.
+\end{proposition}
+\begin{proof}
+Begin with the edge on $[2]$. Suppose the correspondence holds on $[n]$.
+Enlarging the block with maximum $h$ corresponds to giving the leaf $h$
+its first child, $n+1$. Both sets lose $h$ and gain $n+1$.
+
+For a new block with parent $1$ insert $n+1$ first in the root's list.
+For a new block with parent $p>1$, insert $n+1$ just after the child
+labelled $p$ in the list or cycle where $p$ occurs. Every nonroot label
+occupies exactly one such position. These $n$ choices exhaust the
+insertion positions at nonleaves and preserve all previous leaves.
+To invert, delete $n+1$. If its parent becomes a leaf, the step was an
+enlargement. Otherwise the vacated position identifies the initial gap
+or the preceding child. This recovers the whole history.
+\end{proof}
+
+\section{Weighted partitions and individual coefficients}
+
+The child sets of the blocks partition $\{2,\ldots,m+2\}$. For each part
+$D$ choose a parent $p(D)<\min D$ independently, and form the clique
+$D\cup\{p(D)\}$. The incidence graph is connected because the parent
+chains decrease to $1$. With $r$ parts it has $m+2+r$ nodes and
+$m+1+r$ edges, so it is a tree. The constructed cliques are precisely the blocks,
+since crossing from one to another requires a separating vertex. This
+is the increasing case of the partition and parent description of rooted
+hypertrees \cite{bacher}. The description by groups of siblings is also
+related to Foissy's partitioned trees \cite{foissy}.
+
+The part containing $2$ has weight one. Give every other
+part, with least element $k+3$, weight $c_k$ in place of its $k+2$
+choices. For $I_m=\{0,\ldots,m-1\}$ and $S\subseteq I_m$, let $B_m(S)$
+be the sum of the products of part weights over partitions with maxima
+$\{m+2\}\cup\{i+2:i\in S\}$. For $j<2^m$ and $c_k=k+2$ this gives $B_m(S(j))=b(j)$.
+Inserting the next label into the part of largest maximum, starting a new
+part or extending another part gives
+\begin{align}
+ B_{m+1}(S)&=B_m(S),\nonumber\\
+ B_{m+1}(S\cup\{m\})&=c_m B_m(S)+
+   \sum_{i\in I_m\setminus S}B_m(S\cup\{i\}).\label{eq:weighted}
+\end{align}
+The initial value is $B_0(\varnothing)=1$. These are polynomial identities
+in the $c_k$.
+
+\begin{proposition}\label{prop:rook}
+For $Z=I_m\setminus S$ we have the ordinary coefficient identity
+\begin{equation}\label{eq:rook}
+ B_m(S)=\left[\prod_{i\in Z}u_i\right]
+       \prod_{k=0}^{m-1}(c_k+u_0+\cdots+u_k).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Join consecutive elements of each part in increasing order. An arc
+$i+2\to k+3$ occupies square $(i,k)$ of the triangular board
+$0\le i\le k<m$. At most one arc starts at each element and at most one ends there.
+Conversely, nonattacking rooks on this board form disjoint increasing
+chains, including isolated vertices. Their vertex sets give the parts.
+
+In factor $k$, select $u_i$ for the arc into $k+3$ from $i+2$, or
+$c_k$ if $k+3$ begins a part. Requiring a squarefree monomial imposes
+the restriction on starting vertices. Its variables record exactly the
+elements that are not maxima. This proves \eqref{eq:rook}.
+\end{proof}
+
+\newpage
+The arc construction is the classical partition--rook correspondence
+\cite{cs}. Prescribing the unmatched columns as well as the unmatched
+rows fixes the sets of minima and maxima. This finer enumeration is
+studied, with a crossing statistic, by Chen, Gessel, Yan and Yang
+\cite{cgyy}. Here the unmatched columns carry the parent weights.
+
+\subsection*{One coefficient in quadratic arithmetic time}
+Process the factors in \eqref{eq:rook} from left to right. Start with
+$d_0=1$ and all other entries zero. After each column, $d_r$ is the
+weight of choices leaving $r$ required rows unused among those already
+available. In column $k$ put $e=\mathbf 1_{\{k\in Z\}}$. An old state $r$
+now has $r+e$ usable rows. Leaving this column unmatched has weight $c_k$.
+A match uses any one of these rows, all of which are available to every
+later column. With out-of-range entries read as zero this gives
+\[
+ \widetilde d_\ell=c_k d_{\ell-e}+(\ell+1)d_{\ell+1-e}\qquad(\ell\ge0).
+\]
+Replace $d$ by $\widetilde d$ and continue. The final $d_0$ counts
+precisely the required monomial. At most $m+1$ entries are needed per
+array, giving $O(m^2)$ arithmetic operations and $O(m)$ stored scalars.
+The bound counts arithmetic operations independently of integer size.
+
+For example, $j=2$ gives $Z=\{0\}$ at $m=2$. The coefficient of $u_0$
+in $(2+u_0)(3+u_0+u_1)$ is $2+3=5$. At the extremes $b(0)=1$ and
+$b(2^m-1)=(m+1)!$, since the latter requires every column to be
+unmatched.
+
+\subsection*{Unit weights}
+For $c_k=1$, allot each nonmaximum independently to a larger maximum.
+The number of partitions is
+\[
+ \prod_{i\in I_m\setminus S}\bigl(1+\#\{k\in S:k>i\}\bigr).
+\]
+Appending a low bit $1$ leaves this product unchanged, while appending
+$0$ multiplies it by one plus the old Hamming weight. These are the
+parity rules for \A{341392}, and \eqref{eq:weighted} specializes to
+Kurkov's related upper-bit formula there \cite{parts}. The
+recurrence for \A{284005} has also been studied separately \cite{tt}.
+
+\subsection*{Stability}
+Define $H_m(\mathbf z)=\sum_{S\subseteq I_m}B_m(S)\prod_{i\in S}z_i$.
+Equation \eqref{eq:weighted} gives
+\begin{equation}\label{eq:stable}
+ H_{m+1}=(1+c_m z_m)H_m+z_m\sum_{i<m}\partial_i H_m.
+\end{equation}
+For the graph weights, $P_m(x)=H_m(x,\ldots,x)$.
+
+\begin{proposition}
+For real $c_i$, $H_m$ is real stable, meaning that it never vanishes
+when every variable has positive imaginary part. For positive $c_i$
+all zeros of its diagonal polynomial are real and negative.
+\end{proposition}
+\begin{proof}
+Induct from $H_0=1$. Fix all arguments in the open upper half-plane.
+As a polynomial in $z_i$ alone, $H_m$ is constant nonzero or linear
+with a root $\rho$ outside that half-plane. Thus
+$(\partial_i H_m)/H_m$ is zero or $1/(z_i-\rho)$, with nonpositive
+imaginary part. Divide \eqref{eq:stable} by $z_m H_m$. The remaining
+term $c_m+1/z_m$ has strictly negative imaginary part, so the quotient
+cannot vanish. On the diagonal, complex conjugation excludes lower
+half-plane zeros as well. For positive weights all coefficients are
+nonnegative and the constant term is one, excluding nonnegative zeros.
+\end{proof}
+This is consistent with the Heilmann--Lieb theory of matching
+polynomials \cite{lr}. The proof above uses only the insertion rule.
+
+\newpage
+\section{Verification and attribution}
+
+\subsection*{Formal scope}
+The accompanying Lean~4 and Mathlib v4.19.0 development represents a
+labelled simple graph by the set of lower neighbors of each vertex,
+using labels $0,\ldots,n-1$. It defines distances by shortest walks from
+$0$. Connectivity of a finite vertex set is expressed by constancy of
+every two-coloring that agrees across its edges. Testing this after
+deletion of any vertex, including one outside the set, also tests the
+original set. Maximal such sets of size at least two are the blocks.
+
+The formalization proves that the graph definition is equivalent to the
+following test on adjacency rows. Each nonroot row is a singleton or
+an entire nontrivial maximal clique of the preceding induced graph.
+It proves a bijection with insertion histories and identifies their
+marks with the maxima of the actual blocks. In the namespace
+\texttt{Kurkov.Graph}, \texttt{fiber} proves \eqref{eq:fiber},
+\texttt{kurkov\_original} proves \eqref{eq:sum} for any natural-number sequence satisfying
+\eqref{eq:literal} and $b(0)=1$, and \texttt{polynomial} proves
+$Q_{m+2}=xP_m$. The graph proof builds before the polynomial modules.
+The latter verify the bit bijection and both row recurrences. The clean
+build and axiom reports accompany the source.
+
+The alternative statistics, weighted identities, algorithm and stability
+argument in Sections 4 and 5 are written proofs. Independent finite
+checks compare both masks in \eqref{eq:two} with \eqref{eq:literal} by screening all
+labelled simple graphs on two to six vertices. They also check the row
+coefficients through $n=21$ and both coefficient algorithms through
+$m=12$ for the graph weights and one further weight sequence.
+
+\subsection*{AI assistance}
+Apoorv Lathey selected the problem and supplied an initial AI-assisted
+polynomial argument. OpenAI Codex developed the direct graph and weighted
+arguments, searched for related work, wrote the formalization and test
+program, and drafted this paper. Separate Codex runs reconstructed and
+challenged the argument. No priority claim is made.
+
+\begin{thebibliography}{99}
+
+\bibitem{bacher}
+R. Bacher, \href{https://ajc.maths.uq.edu.au/pdf/60/ajc_v60_p109.pdf}{\emph{Pr\"ufer codes for acyclic hypertrees}},
+Australas. J. Combin. \textbf{60} (2014), 109--127, Corollary 3.2 and Proposition 4.1.
+
+\bibitem{bfs}
+F. Bergeron, P. Flajolet and B. Salvy,
+\href{https://algo.inria.fr/flajolet/Publications/BeFlSa92.pdf}{\emph{Varieties of increasing trees}},
+Lecture Notes in Comput. Sci. \textbf{581} (1992), 24--48, Section 6.1.
+
+\bibitem{bs}
+M. Bernstein and N. J. A. Sloane,
+\href{https://arxiv.org/abs/math/0205301}{\emph{Some canonical sequences of integers}},
+Linear Algebra Appl. \textbf{226--228} (1995), 57--72, Table I(b), S47.
+Erratum \textbf{320} (2000), 210.
+
+\bibitem{cs}
+M. B. Can and B. E. Sagan, \emph{Partitions, rooks, and symmetric functions in noncommuting variables},
+Section 1, \href{https://arxiv.org/abs/1008.2950}{arXiv:1008.2950}.
+
+\bibitem{chap}
+F. Chapoton, \A{078341}, OEIS, 22 November 2002, with comments by H. Bottomley, 2005.
+
+\bibitem{cgyy}
+W. Y. C. Chen, I. M. Gessel, C. H. Yan and A. L. B. Yang,
+\href{https://doi.org/10.1016/j.jcta.2007.11.003}{\emph{A major index for matchings and set partitions}},
+J. Combin. Theory Ser. A \textbf{115} (2008), 1069--1076, Theorem 1.
+
+\bibitem{foissy}
+L. Foissy, \href{https://doi.org/10.24330/ieja.1608563}{\emph{Cofree Com-PreLie algebras}},
+Int. Electron. J. Algebra \textbf{38} (2025), 139--183, Definitions 4.1 and 4.3.
+
+\bibitem{parts}
+M. Kurkov, \A{341392}, OEIS, 10 February 2021, including comments by A. Karttunen and
+formulas of 24 April 2023.
+
+\bibitem{kurkov}
+M. Kurkov, \href{https://oeis.org/history?seq=A007549}{binary recurrence and sum for A007549},
+OEIS revision 49, 21 July 2024.
+
+\bibitem{lr}
+J. Leake and N. Ryder, \emph{Generalizations of the matching polynomial to the multivariate
+independence polynomial}, \href{https://arxiv.org/abs/1610.00805}{arXiv:1610.00805}.
+
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\A{007549}, revision 58, 15 December 2026.
+Entry by N. J. A. Sloane, graph description by C. G. Bower.
+
+\bibitem{tt}
+trureturing, \href{https://www.trureturing.org/research/oeis-a284005-kurkov-lower-bit-recurrence/}{\emph{Kurkov's full lower-bit recurrence for A284005}},
+public proof record.
+\end{thebibliography}
+\end{document}

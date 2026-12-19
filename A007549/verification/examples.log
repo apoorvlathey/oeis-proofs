@@ -1,0 +1,8 @@
+n=2: graph count=1, both mask counts agree with [1]
+n=3: graph count=3, both mask counts agree with [1, 2]
+n=4: graph count=14, both mask counts agree with [1, 2, 5, 6]
+n=5: graph count=89, both mask counts agree with [1, 2, 5, 6, 11, 14, 26, 24]
+n=6: graph count=716, both mask counts agree with [1, 2, 5, 6, 11, 14, 26, 24, 23, 30, 57, 54, 95, 94, 154, 120]
+All simple graphs checked for n=2..6.
+All row coefficients and sums agree for n=2..21.
+Rook products and single-index evaluations checked for m=0..12.

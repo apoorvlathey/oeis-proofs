@@ -1,0 +1,155 @@
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+bd8cfe8ca21e176aa9c2fae5a74851d2ae1d53e1d6962caa10cc1890caac9f5e lean-toolchain
+10d518b1ff46f3f7164e7e73bf1b18c105f1ea85b1c62d9a0704e5128e3d5b6b lakefile.toml
+1f5235200d27fecece1c74f4dd22cc3aebc41609418c90c7e45611694bdec076 Kurkov/Bits.lean
+1610a6ebc386a2a408c5bc4e72cec6e2950d682510b5f4975834813c94ea17d5 Kurkov/Binary.lean
+84e5e2186ce2107a1e59fa3da22edbaa5de8d31155a5f4a14ab688f8d4334a80 Kurkov/History.lean
+0cf025324b7be5ec61b3d1a26fc3b391ef4ba4e3501b10c7427b611c883093a4 Kurkov/Fibers.lean
+8569db9e56d0befb74a53889448e3991664da618935ae145264a8c5469ea9b7f Kurkov/Adjacency.lean
+ef7aef9f3a31c958fb59c1b244a7f6a9bb5a0da718c32c25b5c368f3dde428b3 Kurkov/Prefix.lean
+3e671fab527698aec437abe05d9b9a7d94c9dbd821bede63b919b17332bdce69 Kurkov/Cliques.lean
+e66e59aa6bfaf1e321ffff4560ff9ec4e9d65633e3cece1d6676b02ec876a19b Kurkov/Maxima.lean
+a60ca03e47e0e0270ccbad73558557c870101f5ff05f3fc4d9ae966d3401460b Kurkov/Encoding.lean
+89618ae78161d44258bf411578ec0f956f358f3ee17cd0cd4068454b233c8602 Kurkov/Uncut.lean
+3c28f55e1d9a1c3cefe5fc1fcfc14ec303f4fd864ecd1decbf8983ba3cdffc78 Kurkov/Separation.lean
+aafffffb399fe66825e60d6b1546113be7ebe2ebea8face386419455fd5e36ed Kurkov/Intrinsic.lean
+902a12e3e0f61071cda12d87f4bfb631c75b6a73da300ee34c3c1903ba8a4601 Kurkov/Depth.lean
+d45eb698d50c9fc8ac2b94dddbdd119aec5f141f4aaed5a4165327bd01236f8d Kurkov/Distances.lean
+75c67db5e5e3fee1886066ddac09f269a0d5212f50bf8eff655852fe1d7d70e4 Kurkov/Paths.lean
+e0c72298cd663f414da3e157a8258473f0174973e1470b0523d0a9d088ee7917 Kurkov/Characterization.lean
+08cb4dd12ed63269fb391190330cab4618900ebc63664ee5ca90975be445cfb1 Kurkov/Standard.lean
+dc043e337daf41b85686a836d0940261dafedd746127b52a048d718615dd9a03 Kurkov/GraphTheorem.lean
+5888b35921ed14ec737ed8124fd1cceab4f69f1a091b7fadf0e6ea2e571c291f DirectAudit.lean
+d5ca2394a8f65887df5e96f41cdbff565801dc12007761e0e0e2d2024f580afb Kurkov/Weighted.lean
+5810cdeec9cf43145fe1d71dd4ef48c703a229715fc634d06676fde4293519dc Kurkov/Flip.lean
+94db75cfa73a6d2910adc7e4656106e43e65d6318b2b82e5a3fb7681fb336b90 Kurkov/Recurrence.lean
+fde84f579e5ee77feecaae647eab2d7c41dab91960abfa4e12e692ee82b61b60 Kurkov/Growth.lean
+a2ea94f6d34ff6c9acd15a2f8a812ae0179e9e683250788d68b80150cc0ae86f Kurkov/Identification.lean
+4bf929a9457d74aceaae1f7fba0e0e8685eb3b82b39ebb9d3b186722d9b1cee3 Kurkov.lean
+ca5e190284636c0ee6b4d031584af3252d484e2c337c3755084f1805aa4f737a Audit.lean
+Direct graph proof. Fresh output directory.
+Checking Kurkov/Bits.lean
+Checking Kurkov/Binary.lean
+Checking Kurkov/History.lean
+Checking Kurkov/Fibers.lean
+Checking Kurkov/Adjacency.lean
+Checking Kurkov/Prefix.lean
+Checking Kurkov/Cliques.lean
+Checking Kurkov/Maxima.lean
+Checking Kurkov/Encoding.lean
+Checking Kurkov/Uncut.lean
+Checking Kurkov/Separation.lean
+Checking Kurkov/Intrinsic.lean
+Checking Kurkov/Depth.lean
+Checking Kurkov/Distances.lean
+Checking Kurkov/Paths.lean
+Checking Kurkov/Characterization.lean
+Checking Kurkov/Standard.lean
+Checking Kurkov/GraphTheorem.lean
+Checking DirectAudit.lean
+Kurkov.Graph.increasing_iff_good {g : Kurkov.Graph.Net} {n : ℕ} (hn : 0 < n) :
+  Kurkov.Graph.Increasing g n ↔ Kurkov.Graph.Good g n
+Kurkov.Graph.graphEquiv (m : ℕ) : (Kurkov.Marks.stage m).H ≃ { g // Kurkov.Graph.Increasing g (m + 2) }
+Kurkov.Graph.maxima {g : Kurkov.Graph.Net} {m j : ℕ} (hg : Kurkov.Graph.Increasing g (m + 2))
+  (hm : Kurkov.Graph.HasMask g m j) (v : ℕ) :
+  Kurkov.Graph.Maximum g (m + 2) v ↔ v = m + 1 ∨ ∃ k ∈ Kurkov.bits m j, v = k + 1
+Kurkov.Graph.fiber (m j : ℕ) (hj : j < 2 ^ m) : Nat.card { g // Kurkov.Graph.HasMask (↑g) m j } = Kurkov.b j
+Kurkov.Graph.blocks_of_mask {g : Kurkov.Graph.Net} {m j : ℕ} (hg : Kurkov.Graph.Increasing g (m + 2))
+  (hm : Kurkov.Graph.HasMask g m j) : Kurkov.Graph.blockNumber g (m + 2) = Kurkov.wt m j + 1
+Kurkov.Graph.kurkov_original (w : ℕ → ℕ) (h0 : w 0 = 1)
+  (hs :
+    ∀ (n : ℕ),
+      0 < n →
+        w n =
+          (Kurkov.L n + 2) * w (Kurkov.f n) +
+            ∑ k ∈ Finset.range (Kurkov.L n), (1 - Kurkov.R n k) * w (Kurkov.f n + 2 ^ k * (1 - Kurkov.R n k))) :
+  Kurkov.Graph.a 1 = 1 ∧ ∀ (n : ℕ), 1 < n → Kurkov.Graph.a n = ∑ j ∈ Finset.range (2 ^ (n - 2)), w j
+'Kurkov.digit' depends on axioms: [propext, Quot.sound]
+'Kurkov.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.setBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.set_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.clear' depends on axioms: [propext, Quot.sound]
+'Kurkov.wt_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.wt_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.wt_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.call_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.depends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.b_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Marks.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Marks.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Marks.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.Good.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.Good.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.Good.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.col_block_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.block_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.block_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.isMaximum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.block_eq_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.markedBlockEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.Good.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.ranked_iff_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.Good.clique_of_uncut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.Good.block_iff_uncut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.good_iff_intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.linked_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.close_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.path_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.good_of_ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.increasing_iff_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.standardBlock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.row_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.row_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.build_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.build_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.build_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.graphEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.maximum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.mask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.number_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.blocks_of_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.a_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.kurkov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.kurkov_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 55 axiom reports. Standard Lean axioms only.
+Direct proof complete. Starting the polynomial refinement.
+Checking Kurkov/Weighted.lean
+Checking Kurkov/Flip.lean
+Checking Kurkov/Recurrence.lean
+Checking Kurkov/Growth.lean
+Checking Kurkov/Identification.lean
+Checking Kurkov.lean
+Checking Audit.lean
+Kurkov.flip (w : ℕ → ℕ) (m : ℕ) : Kurkov.row (Kurkov.liftSum w m) m = Polynomial.derivative (Kurkov.row w m)
+Kurkov.P_step (m : ℕ) :
+  Kurkov.P (m + 1) =
+    (1 + Polynomial.C (m + 2) * Polynomial.X) * Kurkov.P m + Polynomial.X * Polynomial.derivative (Kurkov.P m)
+Kurkov.Q_step (m : ℕ) :
+  Kurkov.Q (m + 1) =
+    Polynomial.X * Polynomial.derivative (Kurkov.Q m) + Polynomial.C (m + 1) * Polynomial.X * Kurkov.Q m
+Kurkov.Graph.polynomial (m : ℕ) : Kurkov.Graph.blockPolynomial m = Polynomial.X * Kurkov.P m
+'Kurkov.P_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.P_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.flip_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.row_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.P_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Q_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Q_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Q_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Q_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.A_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.polynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurkov.Graph.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 15 axiom reports. Standard Lean axioms only.
+PASS 26 files rebuilt, including both audits.
